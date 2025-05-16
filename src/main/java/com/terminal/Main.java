@@ -11,6 +11,10 @@ import java.awt.*;
 public class Main {
 
     static final private String TEST_TEXT = "Hi this is a test text !";
+    static final private int TITLE_FONT_SIZE = 12;
+    static final private int SCREEN_MINIMUM_WIDTH = 800;
+    static final private int SCREEN_MINIMUM_HEIGHT = 600;
+
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::render);
@@ -19,8 +23,8 @@ public class Main {
     private static void render() {
         JFrame frame = new JFrame("Two Panels in Full Screen");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setMinimumSize(new Dimension(700, 500));
-        frame.setSize(new Dimension(700, 500));
+        frame.setMinimumSize(new Dimension(SCREEN_MINIMUM_WIDTH, SCREEN_MINIMUM_HEIGHT));
+        frame.setSize(new Dimension(SCREEN_MINIMUM_WIDTH, SCREEN_MINIMUM_HEIGHT));
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
         frame.setUndecorated(false);
@@ -28,63 +32,69 @@ public class Main {
 
         BackgroundImage backgroundImage = BackgroundImage.builder()
                 .setImagePath("/background/sunset-alone-in-desert.jpg")
-                .setImageWidth(700)
-                .setImageHeight(500)
+                .setImageWidth(SCREEN_MINIMUM_WIDTH)
+                .setImageHeight(SCREEN_MINIMUM_HEIGHT)
                 .build();
 
         BackgroundPanel mainPanel = new BackgroundPanel(backgroundImage);
-        mainPanel.setLayout(new GridLayout(3, 4));
+        GridLayout gridLayout = new GridLayout(3, 4);
+        mainPanel.setLayout(gridLayout);
         mainPanel.setBackground(Color.BLUE);
 
-        TransparentPanel panel1 = new TransparentPanel();
-        TitledBorder border1 = BorderFactory.createTitledBorder(
+        TransparentPanel infoPanel = new TransparentPanel();
+        TitledBorder infoPanelBorder = BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(),
-                "Custom Title 1",
-                TitledBorder.CENTER,
+                "Info",
+                TitledBorder.LEFT,
                 TitledBorder.TOP,
-                new Font("Arial", Font.BOLD, 14),
+                new Font("Algerian", Font.BOLD, TITLE_FONT_SIZE),
                 Color.BLACK
         );
-        panel1.setBorder(border1);
-        panel1.add(new JLabel(TEST_TEXT));
-        panel1.setBackground(Color.CYAN);
-        panel1.setBackground(new Color(255, 255, 255, 90));
+        infoPanel.setBorder(infoPanelBorder);
+        infoPanel.add(new JLabel(TEST_TEXT));
+        infoPanel.setBackground(Color.CYAN);
+        infoPanel.setBackground(new Color(255, 255, 255, 90));
 
 
-        TransparentPanel panel2 = new TransparentPanel();
+        TransparentPanel consolePanel = new TransparentPanel();
         TitledBorder border2 = BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(),
-                "Custom Title 2",
-                TitledBorder.CENTER,
+                "Console",
+                TitledBorder.LEFT,
                 TitledBorder.TOP,
-                new Font("Arial", Font.BOLD, 14),
+                new Font("Algerian", Font.BOLD, 12),
                 Color.BLACK
         );
-        panel2.setBorder(border2);
-        panel2.add(new JLabel(TEST_TEXT));
-        panel2.setBackground(Color.ORANGE);
-        panel2.setBackground(new Color(0, 0, 0, 90));
+        consolePanel.setBorder(border2);
+        consolePanel.add(new JLabel(TEST_TEXT));
+        consolePanel.setBackground(Color.ORANGE);
+        consolePanel.setBackground(new Color(0, 0, 0, 90));
 
 
-        GridBagConstraints gbc1 = new GridBagConstraints();
-        gbc1.gridx = 0;
-        gbc1.gridy = 0;
-        gbc1.gridwidth = 1;
-        gbc1.gridheight =2;
-        gbc1.fill = GridBagConstraints.BOTH;
-        mainPanel.add(panel1, gbc1);
+        TransparentPanel guiPanel = new TransparentPanel();
+        TitledBorder border3 = BorderFactory.createTitledBorder(
+                BorderFactory.createEtchedBorder(),
+                "GUI",
+                TitledBorder.LEFT,
+                TitledBorder.TOP,
+                new Font("Algerian", Font.BOLD, 12),
+                Color.BLACK
+        );
+        guiPanel.setBorder(border3);
+        guiPanel.add(new JLabel(TEST_TEXT));
+        guiPanel.setBackground(Color.ORANGE);
+        guiPanel.setBackground(new Color(0, 0, 0, 90));
 
-        GridBagConstraints gbc2 = new GridBagConstraints();
-        gbc1.gridx = 3;
-        gbc1.gridy = 0;
-        gbc1.gridwidth = 1;
-        gbc1.gridheight =2;
-        gbc1.fill = GridBagConstraints.BOTH;
-        mainPanel.add(panel2, gbc2);
+
+        GridBagConstraints gridBagConstraints = new GridBagConstraints();
+        gridBagConstraints.fill = GridBagConstraints.BOTH;
+        mainPanel.add(infoPanel, gridBagConstraints);
+        mainPanel.add(guiPanel, gridBagConstraints);
+        mainPanel.add(consolePanel, gridBagConstraints);
+
 
         frame.add(mainPanel);
         frame.pack();
         frame.setVisible(true);
-
     }
 }
