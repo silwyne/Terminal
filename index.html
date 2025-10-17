@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Enhanced Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel: System Stats -->
+        <div class="left-panel">
+            <div class="panel-header">System Monitor</div>
+            <div id="system-stats">
+                <div class="stat-item">
+                    <span class="stat-label">CPU Usage:</span>
+                    <span id="cpu-usage">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Memory:</span>
+                    <span id="memory-usage">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Disk:</span>
+                    <span id="disk-usage">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Network:</span>
+                    <span id="network-status">Online</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Uptime:</span>
+                    <span id="system-uptime">0h 0m</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Panel -->
+        <div class="middle-panel">
+            <!-- Top: File Explorer -->
+            <div class="file-explorer">
+                <div class="panel-header">File Explorer</div>
+                <div id="file-list">
+                    <div class="file-item">📁 Documents</div>
+                    <div class="file-item">📁 Downloads</div>
+                    <div class="file-item">📁 Desktop</div>
+                    <div class="file-item">📄 notes.txt</div>
+                    <div class="file-item">📄 config.json</div>
+                </div>
+            </div>
+
+            <!-- Bottom: Netmap -->
+            <div class="netmap">
+                <div class="panel-header">Network Map</div>
+                <div id="network-nodes">
+                    <div class="node online">🟢 192.168.1.1 (Router)</div>
+                    <div class="node online">🟢 192.168.1.2 (Main Server)</div>
+                    <div class="node offline">🔴 192.168.1.3 (Backup)</div>
+                    <div class="node online">🟢 192.168.1.100 (This Machine)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Terminal -->
+        <div class="right-panel">
+            <div class="panel-header">Terminal</div>
+            <div id="terminal"></div>
+            <div class="input-line">
+                <span class="prompt">$ </span>
+                <input type="text" id="command-input" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
