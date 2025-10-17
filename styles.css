@@ -118,13 +118,13 @@ body {
 }
 
 .prompt {
-    color: #00ff00;
+    color: #00f7ff;
 }
 
 input {
     background: transparent;
     border: none;
-    color: #00ff00;
+    color: #00f7ff;
     font-family: monospace;
     font-size: 14px;
     outline: none;

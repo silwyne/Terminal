@@ -1,3 +1,4 @@
+// main.js (Electron main process)
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
@@ -6,7 +7,7 @@ function createWindow() {
     width: 800,
     height: 600,
     webPreferences: {
-      nodeIntegration: true,
+      nodeIntegration: true,    // allow require in renderer
       contextIsolation: false
     }
   });
