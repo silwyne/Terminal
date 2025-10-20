@@ -1,6 +1,7 @@
 const { exec } = require('child_process');
 
 const terminal = document.getElementById('terminal');
+let currentInput = null;
 
 function addOutput(text) {
     const line = document.createElement('div');
@@ -33,58 +34,77 @@ function executeCommand(cmd) {
 function addNewPrompt() {
     const promptLine = document.createElement('div');
     promptLine.className = 'input-line';
-    promptLine.innerHTML = '<span class="prompt">$ </span><input type="text" class="command-input" autofocus aria-label="Command input">';
+    promptLine.innerHTML = '<span class="prompt">$ </span><input type="text" class="command-input" autofocus>';
     terminal.appendChild(promptLine);
 
     const newInput = promptLine.querySelector('.command-input');
+    currentInput = newInput;
     newInput.focus();
     scrollToBottom();
 
-    newInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-            const cmd = newInput.value.trim();
-            if (cmd) {
-                newInput.disabled = true;
-                executeCommand(cmd);
-            } else {
-                addNewPrompt();
-            }
-        }
-    });
+    newInput.addEventListener('keydown', handleInputKeydown);
 }
 
-function setupInitialInput(inputElement) {
-    if (!inputElement) {
-        console.error('setupInitialInput: inputElement is null!');
-        return;
+function handleInputKeydown(e) {
+    if (e.key === 'Enter') {
+        const cmd = e.target.value.trim();
+        e.target.disabled = true;
+        
+        if (cmd) {
+            executeCommand(cmd);
+        } else {
+            addNewPrompt();
+        }
     }
-    inputElement.addEventListener('keydown', e => {
-        console.log('Key pressed:', e.key);
+}
+
+function initializeTerminal() {
+    // Clear any existing content
+    terminal.innerHTML = '';
+    
+    // Add initial prompt
+    const initialPrompt = document.createElement('div');
+    initialPrompt.className = 'input-line';
+    initialPrompt.innerHTML = '<span class="prompt">$ </span><input type="text" id="command-input" autofocus>';
+    terminal.appendChild(initialPrompt);
+    
+    const initialInput = document.getElementById('command-input');
+    currentInput = initialInput;
+    
+    initialInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
-            const cmd = inputElement.value.trim();
-            console.log('Command entered:', cmd);
-            if (inputElement.parentElement) {
-                inputElement.parentElement.remove();
-                console.log('Initial input removed');
-            }
+            const cmd = e.target.value.trim();
+            e.target.disabled = true;
+            
             if (cmd) {
-                addOutput(`Received command: ${cmd}`);
-                addNewPrompt();
-                // Uncomment below when ready
                 executeCommand(cmd);
             } else {
                 addNewPrompt();
             }
         }
     });
+    
+    // Setup click-to-focus
+    setupTerminalFocus();
 }
-
 
 function setupTerminalFocus() {
     terminal.addEventListener('click', () => {
-        const activeInput = terminal.querySelector('.command-input:not(:disabled)');
-        if (activeInput) activeInput.focus();
+        if (currentInput && !currentInput.disabled) {
+            currentInput.focus();
+        }
     });
 }
 
-module.exports = { addOutput, executeCommand, addNewPrompt, setupInitialInput, setupTerminalFocus };
+// Initialize terminal when the script loads
+document.addEventListener('DOMContentLoaded', function() {
+    initializeTerminal();
+});
+
+module.exports = { 
+    addOutput, 
+    executeCommand, 
+    addNewPrompt, 
+    initializeTerminal, 
+    setupTerminalFocus 
+};
